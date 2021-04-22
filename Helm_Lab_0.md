@@ -67,10 +67,11 @@ Export and validate if connectivity with kubernetes cluster is in place or not
 ```bash
 $ export KUBECONFIG=~/.kube/testconfig
 $ kubectl config current-context
-$kubectl cluster-info
-Kubernetes master is running at https://91.211.152.138:6443
-CoreDNS is running at https://91.211.152.138:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
-Metrics-server is running at https://91.211.152.138:6443/api/v1/namespaces/kube-system/services/https:metrics-server:/proxy
+$ kubectl cluster-info
+Kubernetes control plane is running at https://212.2.244.93:6443
+CoreDNS is running at https://212.2.244.93:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+Metrics-server is running at https://212.2.244.93:6443/api/v1/namespaces/kube-system/services/https:metrics-server:/proxy
+
 
 To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
 ```
