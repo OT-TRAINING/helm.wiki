@@ -1,11 +1,13 @@
 # Helm Lab 01
 
-Here we will be : 
+In this section of the lab, we'll be starting with Helm. 
 
 ```bash
 * Installing Helm
-
-* And installing MySQL using Helm
+* Helm Repo's
+* Listing Repo's
+* Helm Release
+* Understanding of Helm
 ```
 
 ## Before You Begin
