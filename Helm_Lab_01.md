@@ -62,7 +62,7 @@ i.e kubectl config set-context $(kubectl config current-context) --namespace=eth
 **Step 1:** Once you have Helm ready, you can add a chart repository, you can choose your desired one from [artifacts hub.](https://artifacthub.io/) Here we are going with Stable Library 
 
 ```bash
-$ helm repo add stable https://charts.helm.sh/stable
+$ helm repo add ot-helm https://ot-container-kit.github.io/helm-charts/
 $ helm repo update  # Make sure we get the latest list of charts
 ```
 <p align="center">
@@ -87,14 +87,14 @@ $ helm search repo stable
 
 **Step 1:**  To install chart, install a chart using command
 ```bash
-$ helm install mysql stable/mysql
+$ helm install mysql-release ot-helm/mysql
 ```
 
 **Step 2:** To List charts installed and Show values
 ```bash
 $ helm list
 
-$ helm show values stable/mysql 
+$ helm show values ot-helm/mysql 
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/14.PNG">
@@ -105,9 +105,14 @@ $ helm show values stable/mysql
 If you need to make a change with the values, or make another adjustment
 
 ```bash
-$ helm upgrade mysql stable/mysql
+$ helm upgrade mysql-release --set mysqlRootPassword=ethanhunt,mysqlDatabase=huntdb ot-helm/mysql
 ```
-
+Can verify your kube pods,
+```bash
+$ kubectl get pods
+NAME                                       READY   STATUS    RESTARTS   AGE
+mysql-release-78fbf5589c-6sl59             1/1     Running   0          12m
+```
 ## Uninstall a Release
 
 To uninstall a release, use the helm uninstall command:
