@@ -74,7 +74,7 @@ $ helm repo update  # Make sure we get the latest list of charts
 ```bash
 $ helm repo list
 
-$ helm search repo stable
+$ helm search repo ot-helm
 ```
 <p>
 <img src="https://github.com/OT-TRAINING/helm/blob/main/images/2.PNG">
