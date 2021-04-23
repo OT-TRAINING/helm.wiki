@@ -79,7 +79,7 @@ spec:
     spec:
       containers:
         - name: goweb-app
-          image: "opstreedevops/ot-go-webapp-master:1.0-15"
+          image: "opstreedevops/ot-go-webapp:v1"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
