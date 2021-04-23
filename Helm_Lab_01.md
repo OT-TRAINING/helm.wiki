@@ -65,8 +65,8 @@ i.e kubectl config set-context $(kubectl config current-context) --namespace=eth
 $ helm repo add ot-helm https://ot-container-kit.github.io/helm-charts/
 $ helm repo update  # Make sure we get the latest list of charts
 ```
-<p align="center">
-<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/12.PNG">
+<p>
+<img src="https://github.com/OT-TRAINING/helm/blob/main/images/1.PNG">
 </p>
 
 
@@ -76,8 +76,8 @@ $ helm repo list
 
 $ helm search repo stable
 ```
-<p align="center">
-<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/13.PNG">
+<p>
+<img src="https://github.com/OT-TRAINING/helm/blob/main/images/2.PNG">
 </p>
 
 
@@ -89,6 +89,9 @@ $ helm search repo stable
 ```bash
 $ helm install mysql-release ot-helm/mysql
 ```
+<p>
+<img src="https://github.com/OT-TRAINING/helm/blob/main/images/3.PNG">
+</p>
 
 **Step 2:** To List charts installed and Show values
 ```bash
@@ -96,8 +99,8 @@ $ helm list
 
 $ helm show values ot-helm/mysql 
 ```
-<p align="center">
-<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/14.PNG">
+<p>
+<img src="https://github.com/OT-TRAINING/helm/blob/main/images/4.PNG">
 </p>
 
 ## Upgrading the chart
@@ -117,10 +120,16 @@ mysql-release-78fbf5589c-6sl59             1/1     Running   0          12m
 
 To uninstall a release, use the helm uninstall command:
 ```bash
-$ helm uninstall mysql 
+$ helm uninstall mysql-release
 
 $ helm list  # To check which we installed is removed. 
 ```
+
+### Bonus Problem :
+
+
+**The way we try to add the MySql release using available helm chart. Similarly give a try for Redis using the available charts and try to explore each and every point we did for MySql as above**.
+
 
 
 
