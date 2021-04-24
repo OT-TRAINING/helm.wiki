@@ -41,29 +41,29 @@ spec:
             protocol: TCP
           env:
           - name: DB_URL
-            value: goweb-app-mysql
+            value: mysql
           - name: DB_PORT
             value: "3306"
           - name: DB_USER
             value: "root"
           - name: DB_PASSWORD
-            value: password
+            value: test
           - name: REDIS_HOST
-            value: "goweb-app-redis-headless"
+            value: "redis"
           - name: REDIS_PORT
             value: "6379"
 {{- if .Values.containers.livenessProbe.enabled }}
           livenessProbe:
             tcpSocket:
               port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 5
 {{- end }}
 {{- if .Values.containers.readinessProbe.enabled }}
           readinessProbe:
             tcpSocket:
               port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 5
 {{- end }}
 ```
@@ -72,8 +72,8 @@ spec:
 
 ```yaml
 mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: password
+  mysqlDatabase: admin
+  mysqlRootPassword: test
   persistence:
     enabled: false
 
@@ -100,9 +100,9 @@ containers:
 ```
 Validate your manifests by running below commands
 ```bash
-$ helm upgrade sandy gowebapp
-$ helm upgrade sandy gowebapp --set containers.livenessProbe.enabled=false
-$ helm upgrade sandy gowebapp --set containers.readinessProbe.enabled=false
+$ helm upgrade goweb-app gowebapp
+$ helm upgrade goweb-app gowebapp --set containers.livenessProbe.enabled=false
+$ helm upgrade goweb-app gowebapp --set containers.readinessProbe.enabled=false
 ```
 ## 02 
 
@@ -141,15 +141,15 @@ spec:
             protocol: TCP
           env:
           - name: DB_URL
-            value: goweb-app-mysql
+            value: mysql
           - name: DB_PORT
             value: "3306"
           - name: DB_USER
             value: "root"
           - name: DB_PASSWORD
-            value: password
+            value: test
           - name: REDIS_HOST
-            value: "goweb-app-redis-headless"
+            value: "redis"
           - name: REDIS_PORT
             value: "6379"
 {{- if .Values.containers.livenessProbe }}
@@ -170,8 +170,8 @@ spec:
 
 ```yaml
 mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: password
+  mysqlDatabase: admin
+  mysqlRootPassword: test
   persistence:
     enabled: false
 
@@ -257,8 +257,8 @@ spec:
 
 ```yaml
 mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: password
+  mysqlDatabase: admin
+  mysqlRootPassword: test
   persistence:
     enabled: false
 
@@ -277,18 +277,18 @@ containers:
   livenessProbe:
     tcpSocket:
       port: 8080
-    initialDelaySeconds: 5
+    initialDelaySeconds: 10
     periodSeconds: 5
   readinessProbe:
     tcpSocket:
       port: 8080
-    initialDelaySeconds: 5
+    initialDelaySeconds: 10
     periodSeconds: 5
   envVar:
-    DB_URL: goweb-app-mysql
+    DB_URL: mysql
     DB_PORT: 3306
     DB_USER: root
-    DB_PASSWORD: password
-    REDIS_HOST: goweb-app-redis-headless
+    DB_PASSWORD: test
+    REDIS_HOST: redis
     REDIS_PORT: 6479
 ```
