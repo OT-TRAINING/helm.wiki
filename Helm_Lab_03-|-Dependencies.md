@@ -22,11 +22,11 @@ version: 0.1.0
 appVersion: 1.16.0
 dependencies:
 - name: mysql
-  version: "1.6.9"
-  repository: "https://charts.helm.sh/stable"
+  version: "0.1.0"
+  repository: "https://ot-container-kit.github.io/helm-charts/"
 - name: redis
-  version: "10.5.7"
-  repository: "https://charts.helm.sh/stable"
+  version: "0.1.0"
+  repository: "https://ot-container-kit.github.io/helm-charts/"
 ```
 
 * List dependencies by:-
