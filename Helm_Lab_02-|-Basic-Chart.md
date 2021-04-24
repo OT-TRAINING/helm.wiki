@@ -162,7 +162,7 @@ $ kubectl get ingress
 To check on web enter the details in ```/etc/hosts file``` depicting hostname and IP Address:-
 
 ```bash
-91.211.152.138 ethanhunt.com
+192.168.1.3  ethanhunt.com
 ```
 
 **But you might not see the Web UI here as it depends on the database which is not letting UI come Up. This issue will be resolved in the coming Lab.**
