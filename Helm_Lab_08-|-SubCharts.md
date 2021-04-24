@@ -105,7 +105,7 @@ kind: Deployment
 metadata:
   name: goweb-app
   labels:
-{{- include "gowebappchart.labels" . | nindent 4 }}
+{{- include "gowebappchart.labels" . | indent 4 }}
 spec:
   replicas: 1
   selector:
