@@ -42,5 +42,5 @@ Once the changes are done test it by:-
 
 ```shell
 $ helm upgrade goweb-app gowebapp
-$ helm test gowebapp 
+$ helm test goweb-app 
 ```
