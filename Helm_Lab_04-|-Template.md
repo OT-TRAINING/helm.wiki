@@ -16,7 +16,7 @@ Let's start with a very straight forward operation by updating our helm chart to
 Update _gowebapp/values.yaml_ with below content
 ```yaml
 mysql:
-  mysqlDatabase: admin
+  mysqlDatabase: employeedb
   mysqlRootPassword: test
   persistence:
     enabled: false
@@ -100,7 +100,7 @@ In this section we will add Probes capability in our chart
 Update gowebapp/values.yaml with below content
 ```yaml
 mysql:
-  mysqlDatabase: admin
+  mysqlDatabase: employeedb
   mysqlRootPassword: test
   persistence:
     enabled: false
@@ -199,7 +199,7 @@ Validate the pod details by running _kubectl describe pod <pod name>_ command.
 * In the example we will giving labels in the values.yaml
 ```yaml
 mysql:
-  mysqlDatabase: admin
+  mysqlDatabase: employeedb
   mysqlRootPassword: test
   persistence:
     enabled: false
@@ -293,7 +293,7 @@ values.yaml
 
 ```bash
 mysql:
-  mysqlDatabase: admin
+  mysqlDatabase: employeedb
   mysqlRootPassword: test
   persistence:
     enabled: false
