@@ -118,7 +118,7 @@ tolerations: []
 affinity: {}
 mysql:
   mysqlDatabase: employeedb
-  mysqlRootPassword: password
+  mysqlRootPassword: test
   persistence:
     enabled: false
 
@@ -166,7 +166,7 @@ spec:
             protocol: TCP
           env:
           - name: DB_URL
-            value: goweb-app-mysql
+            value: mysql
           - name: DB_PORT
             value: "3306"
           - name: DB_USER
@@ -174,7 +174,7 @@ spec:
           - name: DB_PASSWORD
             value: password
           - name: REDIS_HOST
-            value: "goweb-app-redis-headless"
+            value: "redis"
           - name: REDIS_PORT
             value: "6379"
 ```
