@@ -117,7 +117,7 @@ tolerations: []
 
 affinity: {}
 mysql:
-  mysqlDatabase: employeedb
+  mysqlDatabase: admin
   mysqlRootPassword: test
   persistence:
     enabled: false
