@@ -172,7 +172,7 @@ spec:
           - name: DB_USER
             value: "root"
           - name: DB_PASSWORD
-            value: password
+            value: test
           - name: REDIS_HOST
             value: "redis"
           - name: REDIS_PORT
