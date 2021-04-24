@@ -72,7 +72,7 @@ spec:
 
 ```yaml
 mysql:
-  mysqlDatabase: admin
+  mysqlDatabase: employeedb
   mysqlRootPassword: test
   persistence:
     enabled: false
@@ -170,7 +170,7 @@ spec:
 
 ```yaml
 mysql:
-  mysqlDatabase: admin
+  mysqlDatabase: employeedb
   mysqlRootPassword: test
   persistence:
     enabled: false
@@ -257,7 +257,7 @@ spec:
 
 ```yaml
 mysql:
-  mysqlDatabase: admin
+  mysqlDatabase: employeedb
   mysqlRootPassword: test
   persistence:
     enabled: false
