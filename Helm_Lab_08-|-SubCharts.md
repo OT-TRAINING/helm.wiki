@@ -33,9 +33,9 @@ Using template function in helm
 
 ```yaml
 {{- define "gowebappchart.labels" }}
-app.kubernetes.io/name: app
-app.kubernetes.io/instance: goweb-app
-app.kubernetes.io/version: "1.16.0"
+    app.kubernetes.io/name: app
+    app.kubernetes.io/instance: goweb-app
+    app.kubernetes.io/version: "1.16.0"
 {{- end }}
 apiVersion: apps/v1
 kind: Deployment
