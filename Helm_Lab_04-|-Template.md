@@ -16,8 +16,8 @@ Let's start with a very straight forward operation by updating our helm chart to
 Update _gowebapp/values.yaml_ with below content
 ```yaml
 mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: password
+  mysqlDatabase: admin
+  mysqlRootPassword: test
   persistence:
     enabled: false
 
@@ -66,15 +66,15 @@ spec:
             protocol: TCP
           env:
           - name: DB_URL
-            value: goweb-app-mysql
+            value: mysql
           - name: DB_PORT
             value: "3306"
           - name: DB_USER
             value: "root"
           - name: DB_PASSWORD
-            value: password
+            value: test
           - name: REDIS_HOST
-            value: "goweb-app-redis-headless"
+            value: "redis"
           - name: REDIS_PORT
             value: "6379"
 ```
@@ -84,13 +84,13 @@ $ helm template gowebapp
 ```
 Update your release with the updated helm chart
 ```bash
-helm upgrade sandy gowebapp
+helm upgrade goweb-app gowebapp
 ``` 
 Validate the pod details by running _kubectl describe pod <pod name>_ command. 
 
 Update your release with a new name to your container
 ```bash
-helm upgrade sandy gowebapp --set containers.name=sandy
+helm upgrade goweb-app gowebapp --set containers.name=sandy
 ``` 
 Validate the pod details by running _kubectl describe pod <pod name>_ command 
 
@@ -100,8 +100,8 @@ In this section we will add Probes capability in our chart
 Update gowebapp/values.yaml with below content
 ```yaml
 mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: password
+  mysqlDatabase: admin
+  mysqlRootPassword: test
   persistence:
     enabled: false
 
@@ -156,26 +156,26 @@ spec:
             protocol: TCP
           env:
           - name: DB_URL
-            value: goweb-app-mysql
+            value: mysql
           - name: DB_PORT
             value: "3306"
           - name: DB_USER
             value: "root"
           - name: DB_PASSWORD
-            value: password
+            value: test
           - name: REDIS_HOST
-            value: "goweb-app-redis-headless"
+            value: "redis"
           - name: REDIS_PORT
             value: "6379"
           livenessProbe:
             tcpSocket:
               port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 5
           readinessProbe:
             tcpSocket:
               port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 5
 ```
 Validate the manifest content by running helm template command
@@ -184,13 +184,13 @@ $ helm template gowebapp
 ```
 Update your release with the updated helm chart
 ```bash
-helm upgrade sandy gowebapp
+helm upgrade goweb-app gowebapp
 ``` 
 Validate the pod details by running _kubectl describe pod <pod name>_ command. 
 
 Update your release with a new name to your container
 ```bash
-helm upgrade sandy gowebapp --set containers.livenessProbe.tcpSocket.port=8080
+helm upgrade goweb-app gowebapp --set containers.livenessProbe.tcpSocket.port=8080
 ```
 Validate the pod details by running _kubectl describe pod <pod name>_ command. 
 
@@ -199,8 +199,8 @@ Validate the pod details by running _kubectl describe pod <pod name>_ command.
 * In the example we will giving labels in the values.yaml
 ```yaml
 mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: password
+  mysqlDatabase: admin
+  mysqlRootPassword: test
   persistence:
     enabled: false
 
@@ -262,26 +262,26 @@ spec:
             protocol: TCP
           env:
           - name: DB_URL
-            value: goweb-app-mysql
+            value: mysql
           - name: DB_PORT
             value: "3306"
           - name: DB_USER
             value: "root"
           - name: DB_PASSWORD
-            value: password
+            value: test
           - name: REDIS_HOST
-            value: "goweb-app-redis-headless"
+            value: "redis"
           - name: REDIS_PORT
             value: "6379"
           livenessProbe:
             tcpSocket:
               port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 5
           readinessProbe:
             tcpSocket:
               port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 5
 
 ```
@@ -293,8 +293,8 @@ values.yaml
 
 ```bash
 mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: password
+  mysqlDatabase: admin
+  mysqlRootPassword: test
   persistence:
     enabled: false
 
@@ -318,15 +318,15 @@ containers:
   tag: "v1"
   env:
   - name: DB_URL
-    value: goweb-app-mysql
+    value: mysql
   - name: DB_PORT
     value: "3306"
   - name: DB_USER
     value: "root"
   - name: DB_PASSWORD
-    value: password
+    value: test
   - name: REDIS_HOST
-    value: "goweb-app-redis-headless"
+    value: "redis"
   - name: REDIS_PORT
     value: "6379"
   livenessProbe:
@@ -375,11 +375,11 @@ spec:
           livenessProbe:
             tcpSocket:
               port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 5
           readinessProbe:
             tcpSocket:
               port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 5
 ```
