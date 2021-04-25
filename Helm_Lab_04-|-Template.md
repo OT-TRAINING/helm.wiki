@@ -115,7 +115,7 @@ redis:
 
 containers:
   name: gowebapp
-  image: opstree/ot-go-webapp-master
+  image: opstree/ot-go-webapp
   tag: "v1"
   livenessProbe:
     tcpSocket:
