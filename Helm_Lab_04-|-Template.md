@@ -32,7 +32,7 @@ redis:
 containers:
   name: goweb-app
   image: opstree/ot-go-webapp
-  tag: "v1"
+  tag: "v2"
 ```
 Update _gowebapp/templates/deployment.yaml_ with below content
 ```yaml
@@ -116,7 +116,7 @@ redis:
 containers:
   name: gowebapp
   image: opstree/ot-go-webapp
-  tag: "v1"
+  tag: "v2"
   livenessProbe:
     tcpSocket:
       port: 8080
@@ -222,7 +222,7 @@ matchLabels:
 containers:
   name: goweb-app
   image: opstree/ot-go-webapp
-  tag: "v1"
+  tag: "v2"
   livenessProbe:
     tcpSocket:
       port: 8080
@@ -317,7 +317,7 @@ matchLabels:
 containers:
   name: goweb-app
   image: opstree/ot-go-webapp
-  tag: "v1"
+  tag: "v2"
   env:
   - name: DB_URL
     value: mysql
