@@ -289,6 +289,8 @@ spec:
 
 ## 04 
 
+* In this we will be sourcing the environment values of deployment from values.yaml file with the use of range.
+
 values.yaml
 
 ```bash
