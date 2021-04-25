@@ -228,7 +228,7 @@ spec:
           value: root
         - name: DB_PASSWORD
           value: password
-        image: opstreedevops/ot-go-webapp:v1
+        image: opstree/ot-go-webapp:v1
         name: goweb-app
         ports:
         - containerPort: 8080
