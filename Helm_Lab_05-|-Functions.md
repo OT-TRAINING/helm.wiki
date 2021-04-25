@@ -190,12 +190,12 @@ containers:
   livenessProbe:
     tcpSocket:
       port: 8080
-    initialDelaySeconds: 5
+    initialDelaySeconds: 10
     periodSeconds: 5
   readinessProbe:
     tcpSocket:
       port: 8080
-    initialDelaySeconds: 5
+    initialDelaySeconds: 10
     periodSeconds: 5
 ```
 
