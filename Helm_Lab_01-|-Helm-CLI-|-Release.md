@@ -59,7 +59,7 @@ i.e kubectl config set-context $(kubectl config current-context) --namespace=eth
 
 ## Initialize a Helm Chart Repository
 
-**Step 1:** Once you have Helm ready, you can add a chart repository, you can choose your desired one from [artifacts hub.](https://artifacthub.io/) Here we are going with Stable Library 
+**Step 1:** Once you have Helm ready, you can add a chart repository, you can choose your desired one from [artifacts hub.](https://artifacthub.io/) Here we are going with our own Helm Repo 
 
 ```bash
 $ helm repo add ot-helm https://ot-container-kit.github.io/helm-charts/
