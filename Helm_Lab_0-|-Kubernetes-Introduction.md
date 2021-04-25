@@ -42,7 +42,7 @@ BuildDate:"2020-11-11T13:17:17Z", GoVersion:"go1.15.2", Compiler:"gc", Platform:
 OK, so now that we’ve got the basics out of the way, let’s look at putting this to use. We’re going to first create the first Pod of MySql, then a Deployment, using YAML.
 ## Create Kube Config file
 Create kubernetes config file in your home directory ~/.kube/testconfig
-```yaml
+```bash
 apiVersion: v1
 clusters:
 - cluster:
