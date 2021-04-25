@@ -79,7 +79,7 @@ spec:
     spec:
       containers:
         - name: goweb-app
-          image: "opstreedevops/ot-go-webapp:v1"
+          image: "opstree/ot-go-webapp:v1"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -166,3 +166,7 @@ To check on web enter the details in ```/etc/hosts file``` depicting hostname an
 ```
 
 **But you might not see the Web UI here as it depends on the database which is not letting UI come Up. This issue will be resolved in the coming Lab.**
+
+### Bonus Lab
+
+** Try Building the 2nd version of the application.**
