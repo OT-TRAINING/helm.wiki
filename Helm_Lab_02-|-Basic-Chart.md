@@ -115,6 +115,8 @@ apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
   name: goweb-app
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
   labels:
     app.kubernetes.io/name: app
     app.kubernetes.io/instance: goweb-app
