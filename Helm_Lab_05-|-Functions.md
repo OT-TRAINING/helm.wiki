@@ -188,11 +188,13 @@ containers:
   image: opstree/ot-go-webapp
   tag: "v1"
   livenessProbe:
+    enabled: true
     tcpSocket:
       port: 8080
     initialDelaySeconds: 10
     periodSeconds: 5
   readinessProbe:
+    enabled: true
     tcpSocket:
       port: 8080
     initialDelaySeconds: 10
@@ -275,11 +277,13 @@ containers:
   image: opstree/ot-go-webapp
   tag: "v1"
   livenessProbe:
+    enabled: true
     tcpSocket:
       port: 8080
     initialDelaySeconds: 10
     periodSeconds: 5
   readinessProbe:
+    enabled: true
     tcpSocket:
       port: 8080
     initialDelaySeconds: 10
