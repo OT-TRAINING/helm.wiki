@@ -31,7 +31,7 @@ redis:
 
 containers:
   name: goweb-app
-  image: opstreedevops/ot-go-webapp
+  image: opstree/ot-go-webapp
   tag: "v1"
 ```
 Update _gowebapp/templates/deployment.yaml_ with below content
@@ -115,8 +115,8 @@ redis:
 
 containers:
   name: gowebapp
-  image: opstreedevops/ot-go-webapp-master
-  tag: "1.0-15"
+  image: opstree/ot-go-webapp-master
+  tag: "v1"
   livenessProbe:
     tcpSocket:
       port: 8080
@@ -221,7 +221,7 @@ matchLabels:
   app.kubernetes.io/instance: goweb-app
 containers:
   name: goweb-app
-  image: opstreedevops/ot-go-webapp
+  image: opstree/ot-go-webapp
   tag: "v1"
   livenessProbe:
     tcpSocket:
@@ -314,7 +314,7 @@ matchLabels:
   app.kubernetes.io/instance: goweb-app
 containers:
   name: goweb-app
-  image: opstreedevops/ot-go-webapp
+  image: opstree/ot-go-webapp
   tag: "v1"
   env:
   - name: DB_URL
