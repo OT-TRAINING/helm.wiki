@@ -11,7 +11,7 @@ We saw in the previous Lab, as our UI was not accessible or up as it has a depen
 ```
 $ cd gowebapp
 ```
-* Update the ```Charts.yaml``` 
+* Update the ```Chart.yaml``` 
 
 ```yaml
 apiVersion: v2
