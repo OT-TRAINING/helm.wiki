@@ -152,13 +152,13 @@ spec:
             value: "redis"
           - name: REDIS_PORT
             value: "6379"
-{{- if .Values.containers.livenessProbe }}
+{{- if .Values.containers.livenessProbe.enabled }}
           livenessProbe:
       {{- with .Values.containers.livenessProbe }}
         {{- toYaml . | nindent 12 }}
       {{- end }}
 {{- end }}
-{{- if .Values.containers.readinessProbe }}
+{{- if .Values.containers.readinessProbe.enabled }}
           readinessProbe:
       {{- with .Values.containers.readinessProbe }}
         {{- toYaml . | nindent 12 }}
@@ -241,13 +241,13 @@ spec:
           - name: {{ $key }}
             value: {{ $value | quote }}
 {{- end }}
-{{- if .Values.containers.livenessProbe }}
+{{- if .Values.containers.livenessProbe.enabled }}
           livenessProbe:
       {{- with .Values.containers.livenessProbe }}
         {{- toYaml . | nindent 12 }}
       {{- end }}
 {{- end }}
-{{- if .Values.containers.readinessProbe }}
+{{- if .Values.containers.readinessProbe.enabled }}
           readinessProbe:
       {{- with .Values.containers.readinessProbe }}
         {{- toYaml . | nindent 12 }}
