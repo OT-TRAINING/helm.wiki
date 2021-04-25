@@ -88,7 +88,7 @@ redis:
 containers:
   name: gowebapp
   image: opstree/ot-go-webapp
-  tag: "v1"
+  tag: "v2"
   livenessProbe:
     enabled: true
     tcpSocket:
@@ -186,7 +186,7 @@ redis:
 containers:
   name: gowebapp
   image: opstree/ot-go-webapp
-  tag: "v1"
+  tag: "v2"
   livenessProbe:
     enabled: true
     tcpSocket:
@@ -275,7 +275,7 @@ redis:
 containers:
   name: gowebapp
   image: opstree/ot-go-webapp
-  tag: "v1"
+  tag: "v2"
   livenessProbe:
     enabled: true
     tcpSocket:
