@@ -310,3 +310,7 @@ To check on web enter the details in /etc/hosts file depicting hostname and IP A
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/18.PNG">
 </p>
 
+After performing the lab, remove all your deployments and services for the application and database.
+```bash
+kubectl delete -f < *.yaml >
+```
