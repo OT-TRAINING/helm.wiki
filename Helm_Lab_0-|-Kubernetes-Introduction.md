@@ -304,7 +304,7 @@ $ kubectl apply -f ingress.yaml
 To check on web enter the details in /etc/hosts file depicting hostname and IP Address:-
 
 ```bash
-91.211.152.138 opstree.com
+192.168.1.3 opstree.com
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/18.PNG">
