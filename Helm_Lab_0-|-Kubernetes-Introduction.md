@@ -302,6 +302,9 @@ spec:
 ```bash
 $ kubectl apply -f ingress.yaml
 $ kubectl get ingress
+NAME        CLASS    HOSTS         ADDRESS        PORTS   AGE
+goweb-app   <none>   opstree.com   212.2.244.93   80      30m
+
 ```
 
 To check on web enter the details of service address and hosts name which you get from ingress in /etc/hosts file depicting hostname and IP Address:-
