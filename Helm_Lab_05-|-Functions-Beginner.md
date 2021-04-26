@@ -139,7 +139,7 @@ spec:
         app.kubernetes.io/instance: goweb-app
     spec:
       containers:
-        - name: {{ .Values.containers.name | upper | quote }}
+        - name: {{ .Values.containers.name | lower | quote }}
           image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
           imagePullPolicy: IfNotPresent
           ports:
