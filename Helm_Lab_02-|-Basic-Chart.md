@@ -32,6 +32,11 @@ The ```Chart.yaml``` file contains a description of the chart.
 
 ## Time to start
 
+* Delete the previous helm release of mysql in your namespaces.
+```bash
+$ helm uninstall mysql-release
+```
+
 ## Set team namespace as default namespace
 ```
 $ kubectl config set-context $(kubectl config current-context) --namespace=<team_name>; 
