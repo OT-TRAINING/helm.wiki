@@ -15,19 +15,6 @@ Let's start with a very straight forward operation by updating our helm chart to
 
 Update _gowebapp/values.yaml_ with below content
 ```yaml
-mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: test
-  persistence:
-    enabled: false
-
-redis:
-  usePassword: false
-  cluster:
-    enabled: false
-  master:
-    persistence:
-      enabled: false
 
 containers:
   name: goweb-app
@@ -99,20 +86,6 @@ In this section we will add Probes capability in our chart
 
 Update gowebapp/values.yaml with below content
 ```yaml
-mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: test
-  persistence:
-    enabled: false
-
-redis:
-  usePassword: false
-  cluster:
-    enabled: false
-  master:
-    persistence:
-      enabled: false
-
 containers:
   name: gowebapp
   image: opstree/ot-go-webapp
@@ -196,22 +169,8 @@ Validate the pod details by running _kubectl describe pod <pod name>_ command.
 
 
 ## 03
-* In the example we will giving labels in the values.yaml
+* In the example we will keeping labels in the values.yaml and rendering them in our deployment manifest file.
 ```yaml
-mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: test
-  persistence:
-    enabled: false
-
-redis:
-  usePassword: false
-  cluster:
-    enabled: false
-  master:
-    persistence:
-      enabled: false
-
 labels:
   app.kubernetes.io/name: app
   app.kubernetes.io/instance: goweb-app
@@ -219,6 +178,7 @@ labels:
 matchLabels:
   app.kubernetes.io/name: app
   app.kubernetes.io/instance: goweb-app
+
 containers:
   name: goweb-app
   image: opstree/ot-go-webapp
@@ -238,18 +198,18 @@ metadata:
   name: goweb-app
   {{- if .Values.labels }}
   labels:
-    {{- toYaml .Values.labels | nindent 4 }}
+    {{- toYaml .Values.labels | indent 4 }}
   {{- end }}
 spec:
   replicas: 1
   selector:
     matchLabels:
-      {{- toYaml .Values.matchLabels | nindent 6 }}
+      {{- toYaml .Values.matchLabels | indent 6 }}
   template:
     metadata:
       {{- if .Values.matchLabels }}
       labels:
-        {{- toYaml .Values.matchLabels| nindent 8 }}
+        {{- toYaml .Values.matchLabels| indent 8 }}
       {{- end }}
     spec:
       containers:
@@ -294,19 +254,6 @@ spec:
 values.yaml
 
 ```bash
-mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: test
-  persistence:
-    enabled: false
-
-redis:
-  usePassword: false
-  cluster:
-    enabled: false
-  master:
-    persistence:
-      enabled: false
 labels:
   app.kubernetes.io/name: app
   app.kubernetes.io/instance: goweb-app
