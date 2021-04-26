@@ -206,3 +206,6 @@ $ kubectl get ingress
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/11.PNG">
 </p>
+
+### Bonus Lab
+**Try Resolving with latest version of the dependencies i.e, v-0.1.1 of both redis and mysql**
