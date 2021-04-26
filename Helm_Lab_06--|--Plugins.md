@@ -122,15 +122,18 @@ $ helm search repo <team_repo_name>
 No results found
 ```
 ## Package
-Crete package of your helm Chart
+Create package of your helm Chart.
 ```bash
 $ helm package gowebapp/
 Successfully packaged chart and saved it to: /home/gowebapp-0.1.0.tgz
 ```
+- Just rename the packaged helm chart name adding <team_name> at the end of it.
+```bash
+$ mv gowebapp-0.1.0.tgz gowebapp-<team_name>-0.1.0.tgz
 ## Push
 Now you can push your own chart to this repo:
 ```bash
-$ helm s3 push /home/gowebapp-0.1.0.tgz <team_repo_name>
+$ helm s3 push /home/gowebapp-<team_name>-0.1.0.tgz <team_repo_name>
 ```
 On push, both remote and local repo indexes are automatically updated (that means you don't need to run ```helm repo update```).
 
@@ -139,14 +142,14 @@ Your pushed chart is available:
 ```bash
 $ helm search repo <team_repo_name>
                                    
-NAME                    CHART VERSION   APP VERSION     DESCRIPTION
-ethanhunt/gowebapp      0.1.0           1.16.0          A Helm chart for GoWebApp                      
+NAME                           CHART VERSION    APP VERSION         DESCRIPTION
+ethanhunt/gowebapp-<team_name>      0.1.0           1.16.0          A Helm chart for GoWebApp                      
 ```
 
 However, in some cases you want to replace existing chart version. To do so, add --force flag to a push command:
 
 ```bash
-helm s3 push --force /tmp/gowebapp-0.1.0.tgz <team_repo_name>
+helm s3 push --force /tmp/gowebapp-<team_name>-0.1.0.tgz <team_repo_name>
 ```
 
 ## Pull
@@ -154,11 +157,11 @@ helm s3 push --force /tmp/gowebapp-0.1.0.tgz <team_repo_name>
 To pull the chart in local system to run:
 
 ```bash
-$ helm pull <team_repo_name>/gowebapp
+$ helm pull <team_repo_name>/gowebapp-<team_name>
 
 
 $ ls -lrt | grep goweb
--rw-r--r--  1 staff staff      1289 Dec 11 08:31 gowebapp-0.1.0.tgz
+-rw-r--r--  1 staff staff      1289 Dec 11 08:31 gowebapp-<team_name>-0.1.0.tgz
 ```
 
 ## Install
@@ -166,7 +169,7 @@ $ ls -lrt | grep goweb
 To install the shared chart
 
 ```bash
-$ helm install goweb-app <team_repo_name>/gowebapp
+$ helm install goweb-app <team_repo_name>/gowebapp-<team_name>
 NAME: goweb-app
 LAST DEPLOYED: Fri Dec 11 03:26:08 2020
 NAMESPACE: helmforce
