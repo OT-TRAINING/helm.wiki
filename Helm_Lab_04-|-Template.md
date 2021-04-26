@@ -8,8 +8,9 @@ Till now the gowebapp helm chart was completely hardcoded or static in nature in
 * Labels
 
 
-## Set team namespace as default namespace
+## Create and set team namespace as default namespace
 ```
+$ kubectl create ns <team_name>
 $ kubectl config set-context $(kubectl config current-context) --namespace=<team_name>; 
 i.e kubectl config set-context $(kubectl config current-context) --namespace=ethanhunt 
 ```
