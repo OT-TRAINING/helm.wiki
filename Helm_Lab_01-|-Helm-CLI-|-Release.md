@@ -16,6 +16,9 @@ In this section of the lab, we'll be starting with Helm.
 
 * Helm
 * Delete the previous namespace and start with a new namespace for the upcoming labs.
+```bash
+$ kubectl delete ns <your_team_name>
+```
 
 ### Installing Helm
 
