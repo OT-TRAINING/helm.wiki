@@ -15,6 +15,7 @@ In this section of the lab, we'll be starting with Helm.
 ### Prerequisites 
 
 * Helm
+* Delete the previous namespace and start with a new namespace for the upcoming labs.
 
 ### Installing Helm
 
