@@ -284,6 +284,8 @@ metadata:
   labels:
     app.kubernetes.io/name: app
   name: goweb-app
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
 spec:
   rules:
   - host: opstree.com
@@ -299,12 +301,13 @@ spec:
 * ```Step 2:``` Now applying the ingress using YAML file
 ```bash
 $ kubectl apply -f ingress.yaml
+$ kubectl get ingress
 ```
 
-To check on web enter the details in /etc/hosts file depicting hostname and IP Address:-
+To check on web enter the details of service address and hosts name which you get from ingress in /etc/hosts file depicting hostname and IP Address:-
 
 ```bash
-192.168.1.3 opstree.com
+212.2.244.93 opstree.com
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/18.PNG">
