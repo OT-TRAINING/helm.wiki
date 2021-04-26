@@ -1,4 +1,4 @@
-# Helm Lab 06
+# Helm Lab 07
 
 <p> In this section of the lab, we'll discuss about helm plugins. And briefly would be taking consideration of S3 and Diff plugin. </p>
 
