@@ -140,7 +140,7 @@ Your pushed chart is available:
 ```bash
 $ helm search repo <team_repo_name>
                                    
-NAME                           CHART VERSION    APP VERSION         DESCRIPTION
+NAME                   CHART VERSION    APP VERSION         DESCRIPTION
 ethanhunt/gowebapp      0.1.0           1.16.0          A Helm chart for GoWebApp                      
 ```
 
@@ -167,7 +167,7 @@ $ ls -lrt | grep goweb
 To install the shared chart
 
 ```bash
-$ helm install goweb-app <team_repo_name>/gowebapp-<team_name>
+$ helm install goweb-app <team_repo_name>/gowebapp
 NAME: goweb-app
 LAST DEPLOYED: Fri Dec 11 03:26:08 2020
 NAMESPACE: helmforce
