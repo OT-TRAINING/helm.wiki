@@ -122,18 +122,18 @@ metadata:
   name: goweb-app
   {{- if .Values.labels }}
   labels:
-    {{- toYaml .Values.labels | indent 4 }}
+    {{- toYaml .Values.labels | nindent 4 }}
   {{- end }}
 spec:
   replicas: 1
   selector:
     matchLabels:
-      {{- toYaml .Values.matchLabels | indent 6 }}
+      {{- toYaml .Values.matchLabels | nindent 6 }}
   template:
     metadata:
       {{- if .Values.matchLabels }}
       labels:
-        {{- toYaml .Values.matchLabels| indent 8 }}
+        {{- toYaml .Values.matchLabels| nindent 8 }}
       {{- end }}
     spec:
       containers:
