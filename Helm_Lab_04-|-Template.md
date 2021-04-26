@@ -7,6 +7,13 @@ Till now the gowebapp helm chart was completely hardcoded or static in nature in
 * Containers Probes
 * Labels
 
+
+## Set team namespace as default namespace
+```
+$ kubectl config set-context $(kubectl config current-context) --namespace=<team_name>; 
+i.e kubectl config set-context $(kubectl config current-context) --namespace=ethanhunt 
+```
+
 ## 01
 Let's start with a very straight forward operation by updating our helm chart to give an option to modify container detail such as 
 * Container Name
