@@ -227,15 +227,15 @@ spec:
             value: "6379"
 {{- if .Values.containers.livenessProbe.enabled }}
           livenessProbe:
-      {{- with .Values.containers.livenessProbe }}
+       {{- with .Values.containers.livenessProbe }}
         {{- toYaml . | nindent 12 }}
-      {{- end }}
+      c{{- end }}
 {{- end }}
 {{- if .Values.containers.readinessProbe.enabled }}
           readinessProbe:
-      {{- with .Values.containers.readinessProbe }}
+       {{- with .Values.containers.readinessProbe }}
         {{- toYaml . | nindent 12 }}
-      {{- end }}
+       {{- end }}
 {{- end }}
 ```
 
