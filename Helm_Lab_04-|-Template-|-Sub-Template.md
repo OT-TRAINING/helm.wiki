@@ -214,20 +214,9 @@ containers:
   livenessProbe:
     tcpSocket:
       port: 8080
-    initialDelaySeconds: 10
-    periodSeconds: 5
   readinessProbe:
     tcpSocket:
       port: 8080
-    initialDelaySeconds: 10
-    periodSeconds: 5
-  envVar:
-    DB_URL: mysql
-    DB_PORT: 3306
-    DB_USER: root
-    DB_PASSWORD: test
-    REDIS_HOST: redis
-    REDIS_PORT: 6479
 ```
 - Update the gowebapp/templates/deployment.yaml
 
@@ -264,22 +253,28 @@ spec:
             containerPort: 8080
             protocol: TCP
           env:
-{{- range $key, $value := .Values.containers.envVar }}
-          - name: {{ $key }}
-            value: {{ $value | quote }}
-{{- end }}
-{{- if .Values.containers.livenessProbe }}
+          - name: DB_URL
+            value: mysql
+          - name: DB_PORT
+            value: "3306"
+          - name: DB_USER
+            value: "root"
+          - name: DB_PASSWORD
+            value: test
+          - name: REDIS_HOST
+            value: "redis"
+          - name: REDIS_PORT
+            value: "6379"
           livenessProbe:
-      {{- with .Values.containers.livenessProbe }}
-        {{- toYaml . | nindent 12 }}
-      {{- end }}
-{{- end }}
-{{- if .Values.containers.readinessProbe }}
+            tcpSocket:
+              port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 5
           readinessProbe:
-      {{- with .Values.containers.readinessProbe }}
-        {{- toYaml . | nindent 12 }}
-      {{- end }}
-{{- end }}
+            tcpSocket:
+              port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 5
 ```
 
 So you can validate the output by:-
@@ -328,22 +323,28 @@ spec:
             containerPort: 8080
             protocol: TCP
           env:
-{{- range $key, $value := .Values.containers.envVar }}
-          - name: {{ $key }}
-            value: {{ $value | quote }}
-{{- end }}
-{{- if .Values.containers.livenessProbe }}
+          - name: DB_URL
+            value: mysql
+          - name: DB_PORT
+            value: "3306"
+          - name: DB_USER
+            value: "root"
+          - name: DB_PASSWORD
+            value: test
+          - name: REDIS_HOST
+            value: "redis"
+          - name: REDIS_PORT
+            value: "6379"
           livenessProbe:
-      {{- with .Values.containers.livenessProbe }}
-        {{- toYaml . | nindent 12 }}
-      {{- end }}
-{{- end }}
-{{- if .Values.containers.readinessProbe }}
+            tcpSocket:
+              port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 5
           readinessProbe:
-      {{- with .Values.containers.readinessProbe }}
-        {{- toYaml . | nindent 12 }}
-      {{- end }}
-{{- end }}
+            tcpSocket:
+              port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 5
 ```
 
 So you can validate the output by:-
