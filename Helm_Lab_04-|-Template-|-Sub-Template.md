@@ -1,5 +1,5 @@
-#  Working-with-Helm
-## Helm Lab 04
+# Helm Lab 04
+
 ## Purpose
 <p> The Purpose of this lab is to give the understanding of templating in helm </p>
 Till now the gowebapp helm chart was completely hardcoded or static in nature in this Lab we will be making it dynamic in nature i.e while creating the release of the helm chart end-user can change the behaviour of workload in terms of:
@@ -205,6 +205,30 @@ While chart developers have a choice between include and template, one advantage
 
 Using template function in helm
 
+- Update the gowebapp/values.yaml 
+```yaml
+containers:
+  name: gowebapp
+  image: opstree/ot-go-webapp
+  tag: "v2"
+  livenessProbe:
+    tcpSocket:
+      port: 8080
+    initialDelaySeconds: 10
+    periodSeconds: 5
+  readinessProbe:
+    tcpSocket:
+      port: 8080
+    initialDelaySeconds: 10
+    periodSeconds: 5
+  envVar:
+    DB_URL: mysql
+    DB_PORT: 3306
+    DB_USER: root
+    DB_PASSWORD: test
+    REDIS_HOST: redis
+    REDIS_PORT: 6479
+```
 - Update the gowebapp/templates/deployment.yaml
 
 ```yaml
