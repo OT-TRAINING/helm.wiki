@@ -1,4 +1,4 @@
-# Helm_Lab_07
+# Helm_Lab_08
 
 In this section of the lab, we'll discuss about chart tests.
 
