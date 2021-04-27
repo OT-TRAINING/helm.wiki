@@ -308,7 +308,7 @@ spec:
           - name: {{ $key }}
             value: {{ $value | quote }}
 {{- end }}
-{{- if .Values.containers.livenessProbe}}
+{{- if .Values.containers.livenessProbe }}
           livenessProbe:
       {{- with .Values.containers.livenessProbe }}
         {{- toYaml . | nindent 12 }}
