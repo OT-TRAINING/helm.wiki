@@ -92,7 +92,7 @@ $ helm upgrade goweb-app gowebapp --set containers.livenessProbe.enabled=false
 $ helm upgrade goweb-app gowebapp --set containers.readinessProbe.enabled=false
 ```
 
-* In the example we will keeping labels in the values.yaml and rendering them in our deployment manifest file using if condition.
+* In this example we will keep labels in the values.yaml and rendering them in our deployment manifest file using if condition.
 
 ```yaml
 labels:
@@ -179,7 +179,7 @@ $ helm upgrade goweb-app gowebapp
 
 ## 02 
 
-Let's add ```with``` function block to change scope of helm
+Let's add ```with``` function block to change scope of helm in the Probe's part
 
 - Update the gowebapp/templates/deployment.yaml 
 
@@ -225,13 +225,13 @@ spec:
             value: "redis"
           - name: REDIS_PORT
             value: "6379"
-{{- if .Values.containers.livenessProbe.enabled }}
+{{- if .Values.containers.livenessProbe }}
           livenessProbe:
       {{- with .Values.containers.livenessProbe }}
         {{- toYaml . | nindent 12 }}
       {{- end }}
 {{- end }}
-{{- if .Values.containers.readinessProbe.enabled }}
+{{- if .Values.containers.readinessProbe }}
           readinessProbe:
       {{- with .Values.containers.readinessProbe }}
         {{- toYaml . | nindent 12 }}
@@ -247,13 +247,11 @@ containers:
   image: opstree/ot-go-webapp
   tag: "v2"
   livenessProbe:
-    enabled: true
     tcpSocket:
       port: 8080
     initialDelaySeconds: 10
     periodSeconds: 5
   readinessProbe:
-    enabled: true
     tcpSocket:
       port: 8080
     initialDelaySeconds: 10
@@ -263,12 +261,16 @@ Validate your manifests by running below commands,
 
 ```bash
 $ helm template gowebapp
-$ helm upgrade goweb-app gowebapp
+$ helm upgrade goweb-app gowebapp --set containers.readinessProbe=null
+$ helm get manifest goweb-app 
 
+Similarly, try for liveness too
+$ helm upgrade goweb-app gowebapp --set containers.livenessProbe=null
+$ helm get manifest goweb-app
 ```
 ## 03
 
-Let's add environment using range function to render manifest files using values.yaml
+Let's add environments using ```range``` function to render manifest files using values.yaml
 
 - Update the gowebapp/templates/deployment.yaml 
 
@@ -306,13 +308,13 @@ spec:
           - name: {{ $key }}
             value: {{ $value | quote }}
 {{- end }}
-{{- if .Values.containers.livenessProbe.enabled }}
+{{- if .Values.containers.livenessProbe}}
           livenessProbe:
       {{- with .Values.containers.livenessProbe }}
         {{- toYaml . | nindent 12 }}
       {{- end }}
 {{- end }}
-{{- if .Values.containers.readinessProbe.enabled }}
+{{- if .Values.containers.readinessProbe}}
           readinessProbe:
       {{- with .Values.containers.readinessProbe }}
         {{- toYaml . | nindent 12 }}
@@ -329,13 +331,11 @@ containers:
   image: opstree/ot-go-webapp
   tag: "v2"
   livenessProbe:
-    enabled: true
     tcpSocket:
       port: 8080
     initialDelaySeconds: 10
     periodSeconds: 5
   readinessProbe:
-    enabled: true
     tcpSocket:
       port: 8080
     initialDelaySeconds: 10
@@ -353,6 +353,9 @@ Validate your manifests by running below commands,
 
 ```bash
 $ helm template gowebapp
-$ helm upgrade goweb-app gowebapp
+$ helm upgrade goweb-app gowebapp --set containers.readinessProbe=null
+$ helm get manifest goweb-app
+$ helm upgrade goweb-app gowebapp --set containers.livenessProbe=null
+$ helm get manifest goweb-app
 
 ```
