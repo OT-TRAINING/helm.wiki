@@ -79,18 +79,20 @@ $ helm template gowebapp
 ```
 Update your release with the updated helm chart
 ```bash
-helm upgrade goweb-app gowebapp
+$ helm upgrade goweb-app gowebapp
 ``` 
 Validate the pod details by running _kubectl describe pod <pod name>_ command. 
 
 Update your release with a new name to your container
 ```bash
-helm upgrade goweb-app gowebapp --set containers.name=sandy
+$ helm upgrade goweb-app gowebapp --set containers.name=sandy
+$ kubectl describe pod <pod_name> # Validate the pod details 
 ``` 
-Validate the pod details by running _kubectl describe pod <pod name>_ command 
+ 
 
 ## 02
-In this section we will add Probes capability in our chart
+In this section we will add Probes capability in our chart, to give an option to modify Probes detail such as
+* tcpSocker Port
 
 Update gowebapp/values.yaml with below content
 ```yaml
@@ -173,7 +175,7 @@ Update your release with a new name to your container
 ```bash
 helm upgrade goweb-app gowebapp --set containers.livenessProbe.tcpSocket.port=8080
 ```
-Validate the pod details by running _kubectl describe pod <pod name>_ command. 
+Validate the pod details by running ```$ kubectl describe pod <pod name>``` command. 
 
 
 
