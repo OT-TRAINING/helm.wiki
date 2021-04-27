@@ -42,7 +42,7 @@ containers:
     tcpSocket:
       port: 8080
 ```
-- Update the gowebapp/templates/deployment.yaml, if you see we have defined the labels section using sub-templating concept and sourcing the values in the labels section using template. 
+- Update the gowebapp/templates/deployment.yaml, if you see we have defined the labels section at the top of manifest using sub-templating concept and sourcing the values in the labels section using template. 
 
 ```yaml
 {{- define "gowebappchart.labels" }}
