@@ -42,7 +42,10 @@ containers:
     tcpSocket:
       port: 8080
 ```
-- Update the gowebapp/templates/deployment.yaml, if you see we have defined the labels section at the top of manifest using sub-templating concept and sourcing the values in the labels section using template. 
+- Update the gowebapp/templates/deployment.yaml,  
+* Defined the labels section at the top of manifest using sub-templating 
+* Sourcing the values in the labels section using template.
+* Added quote in containers name.
 
 ```yaml
 {{- define "gowebappchart.labels" }}
@@ -111,8 +114,11 @@ $ helm get manifest goweb-app
 
 ## 02
 
-Using include function for templating and defining the labels. In similar fashion, we have defined the labels using sub-template concept and sourcing the 
-values using include this time. There's a catch in this example from the  previous one try to find out?!
+Using include function for templating and defining the labels.
+* Defined the labels using sub-template concept. 
+* sourcing the values using include this time. 
+* Added lower, quote in template of container name.
+* There's a catch in this example from the  previous one try to find out?!
 
 - Update the gowebapp/templates/deployment.yaml
 
