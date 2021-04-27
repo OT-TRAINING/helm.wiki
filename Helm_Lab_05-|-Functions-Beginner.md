@@ -42,7 +42,7 @@ containers:
     tcpSocket:
       port: 8080
 ```
-- Update the gowebapp/templates/deployment.yaml
+- Update the gowebapp/templates/deployment.yaml, if you see we have defined the labels section using sub-templating concept and sourcing the values in the labels section using template. 
 
 ```yaml
 {{- define "gowebappchart.labels" }}
@@ -106,11 +106,13 @@ So you can validate the output by:-
 ```shell
 $ helm template goweb-app ./gowebapp
 $ helm upgrade goweb-app gowebapp
+$ helm get manifest goweb-app
 ```
 
 ## 02
 
-Using include function for templating and defining the labels
+Using include function for templating and defining the labels. In similar fashion, we have defined the labels using sub-template concept and sourcing the 
+values using include this time. There's a catch in this example from the  previous one try to find it?!
 
 - Update the gowebapp/templates/deployment.yaml
 
@@ -176,4 +178,8 @@ So you can validate the output by:-
 ```shell
 $ helm template goweb-app ./gowebapp
 $ helm upgrade goweb-app gowebapp
+$ helm get manifest goweb-app
 ```
+
+## Bonus Lab
+Try to add Match Labels also in Sub-Template part and source the values either using template or include block.
