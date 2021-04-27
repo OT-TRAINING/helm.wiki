@@ -94,14 +94,14 @@ Helm version mode: v3
 To create a new repository, use init:
 
 ```bash
-$ helm s3 init s3://helmbucket69/charts
+$ helm s3 init s3://helmbucket-97/charts
 ```
 
 This command generates an empty index.yaml and uploads it to the S3 bucket under /charts .
 
 To work with this repo by it's name, first you need to add it using native helm command:
 ```bash
-$ helm repo add <team_repo_name> s3://helmbucket69/charts
+$ helm repo add <team_repo_name> s3://helmbucket-97/charts
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/19.PNG">
@@ -113,7 +113,7 @@ List repo added:-
 $ helm repo list
 
 NAME            URL
-ethanhunt       s3://helmbucket69/charts/
+ethanhunt       s3://helmbucket97/charts/
 ```
 Check any chart is present in the repo intialized:-
 
