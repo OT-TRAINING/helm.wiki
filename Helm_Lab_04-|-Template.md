@@ -87,6 +87,7 @@ Update your release with a new name to your container
 ```bash
 $ helm upgrade goweb-app gowebapp --set containers.name=sandy
 $ kubectl describe pod <pod_name> # Validate the pod details 
+$ helm get manifest goweb-app
 ``` 
  
 
@@ -174,9 +175,13 @@ Validate the pod details by running _kubectl describe pod <pod name>_ command.
 Update your release with a new name to your container
 ```bash
 helm upgrade goweb-app gowebapp --set containers.livenessProbe.tcpSocket.port=8081
+helm get manifest goweb-app
 ```
 Validate the pod details by running ```$ kubectl describe pod <pod name>``` command. 
 
+## Bonus Lab
+
+Try templatizing the labels and match labels as well in the way we did for containers.
 
 
 
