@@ -173,7 +173,7 @@ Validate the pod details by running _kubectl describe pod <pod name>_ command.
 
 Update your release with a new name to your container
 ```bash
-helm upgrade goweb-app gowebapp --set containers.livenessProbe.tcpSocket.port=8080
+helm upgrade goweb-app gowebapp --set containers.livenessProbe.tcpSocket.port=8081
 ```
 Validate the pod details by running ```$ kubectl describe pod <pod name>``` command. 
 
