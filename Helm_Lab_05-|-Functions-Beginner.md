@@ -42,7 +42,7 @@ containers:
     tcpSocket:
       port: 8080
 ```
-*Update the gowebapp/templates/deployment.yaml,  
+- Update the gowebapp/templates/deployment.yaml,  
 ```bash
 * Defined the labels section at the top of manifest using sub-templating 
 * Sourcing the values in the labels section using template.
@@ -115,7 +115,7 @@ $ helm get manifest goweb-app
 
 ## 02
 
--Using include function for templating and defining the labels.
+- Using include function for templating and defining the labels.
 
 ```bash
 * Defined the labels using sub-template concept. 
