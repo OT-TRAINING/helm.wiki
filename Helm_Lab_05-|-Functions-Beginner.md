@@ -112,7 +112,7 @@ $ helm get manifest goweb-app
 ## 02
 
 Using include function for templating and defining the labels. In similar fashion, we have defined the labels using sub-template concept and sourcing the 
-values using include this time. There's a catch in this example from the  previous one try to find it?!
+values using include this time. There's a catch in this example from the  previous one try to find out?!
 
 - Update the gowebapp/templates/deployment.yaml
 
