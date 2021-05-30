@@ -111,6 +111,7 @@ $ helm show values ot-helm/mysql
 $ helm show chart repo ot-helm/mysql
 ```
 <p>
+![](https://github.com/Heena-Sejwal/helm-labs/blob/master/showchart.png)
 <img src="https://github.com/OT-TRAINING/helm/blob/main/images/showchart.png"
 </p>
 
