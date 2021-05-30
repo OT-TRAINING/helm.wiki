@@ -178,7 +178,7 @@ $ helm template gowebapp
 We can also use Helm lint which takes a path to a chart and runs a series of tests to verify that the chart is well-formed.
 If the linter encounters things that will cause the chart to fail installation, it will emit [ERROR] messages. 
 ```bash
-$ helm lint goweb-app
+$ helm lint gowebapp
 ```
 Update your release with the updated helm chart
 ```bash
