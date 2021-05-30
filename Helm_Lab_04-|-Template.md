@@ -93,11 +93,14 @@ $ helm get manifest goweb-app
  
 
 ## 02
-In this section we will add Probes capability in our chart, to give an option to modify Probes detail such as
+In this section we will add Probes capability and Environment variables injection in our chart, to give an option to modify detail such as
 * tcpSocker Port
+* Environment Variables key-value pairs
 
 Update gowebapp/values.yaml with below content
 ```yaml
+deployment_name: goweb-app
+replicaCount: 2
 containers:
   name: gowebapp
   image: opstree/ot-go-webapp
@@ -108,19 +111,32 @@ containers:
   readinessProbe:
     tcpSocket:
       port: 8080
+envvalues:
+ - name: DB_URL
+   value: mysql
+ - name: DB_PORT
+   value: "3306"
+ - name: DB_USER
+   value: "root"
+ - name: DB_PASSWORD
+   value: test
+ - name: REDIS_HOST
+   value: "redis"
+ - name: REDIS_PORT
+   value: "6379"
 ```
 Update gowebapp/templates/deployment.yaml with below content
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: goweb-app
+  name: {{ .Values.deployment_name }}
   labels:
     app.kubernetes.io/name: app
     app.kubernetes.io/instance: goweb-app
     app.kubernetes.io/version: "1.16.0"
 spec:
-  replicas: 1
+  replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
       app.kubernetes.io/name: app
@@ -140,18 +156,10 @@ spec:
             containerPort: 8080
             protocol: TCP
           env:
-          - name: DB_URL
-            value: mysql
-          - name: DB_PORT
-            value: "3306"
-          - name: DB_USER
-            value: "root"
-          - name: DB_PASSWORD
-            value: test
-          - name: REDIS_HOST
-            value: "redis"
-          - name: REDIS_PORT
-            value: "6379"
+             {{- range .Values.envvalues }}
+             - name: {{ .name }}
+               value: {{ .value }}
+             {{- end }}         
           livenessProbe:
             tcpSocket:
               port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
@@ -166,6 +174,11 @@ spec:
 Validate the manifest content by running helm template command
 ```bash
 $ helm template gowebapp
+```
+We can also use Helm lint which takes a path to a chart and runs a series of tests to verify that the chart is well-formed.
+If the linter encounters things that will cause the chart to fail installation, it will emit [ERROR] messages. 
+```bash
+$ helm lint goweb-app
 ```
 Update your release with the updated helm chart
 ```bash
