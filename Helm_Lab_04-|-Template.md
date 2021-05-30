@@ -185,7 +185,11 @@ Update your release with the updated helm chart
 helm upgrade goweb-app gowebapp
 helm get manifest goweb-app
 ``` 
+
+We can also do cross verification using kubectl commands also, so that we can make sure helm has done its work by running _kubectl get all_ command
+
 Validate the pod details by running _kubectl describe pod <pod name>_ command. 
+
 
 Update your release with a new name to your container
 ```bash
