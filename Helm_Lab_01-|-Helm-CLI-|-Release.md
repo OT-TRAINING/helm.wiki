@@ -128,6 +128,15 @@ $ kubectl get pods
 NAME                                       READY   STATUS    RESTARTS   AGE
 mysql-release-78fbf5589c-6sl59             1/1     Running   0          12m
 ```
+Can verify all resources created using,
+```bash
+$ kubectl get all 
+```
+<p>
+<img src="https://github.com/OT-TRAINING/helm/blob/main/images/helm-get-all.png">
+</p>
+
+
 ## Uninstall a Release
 
 To uninstall a release, use the helm uninstall command:
