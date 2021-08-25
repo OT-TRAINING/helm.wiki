@@ -279,7 +279,7 @@ $ kubectl apply -f deployment-svc.yaml
 * ```Step 1:``` Create file ingress.yaml
 
 ```bash
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   labels:
@@ -293,8 +293,10 @@ spec:
     http:
       paths:
       - backend:
-          serviceName: goweb-app
-          servicePort: 8080
+          service:
+            name: goweb-app
+            port:
+              number: 8080
         path: /
         pathType: ImplementationSpecific
 ```
