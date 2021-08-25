@@ -285,20 +285,18 @@ metadata:
   labels:
     app.kubernetes.io/name: app
   name: goweb-app
-  annotations:
-    kubernetes.io/ingress.class: "nginx"
 spec:
   rules:
-  - host: opstree.com
-    http:
-      paths:
-      - backend:
-          service:
-            name: goweb-app
-            port:
-              number: 8080
-        path: /
-        pathType: ImplementationSpecific
+    - host: opstree.com
+      http:
+        paths:
+          - path: /
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: goweb-app
+                port:
+                  number: 8080
 ```
 
 * ```Step 2:``` Now applying the ingress using YAML file
@@ -316,7 +314,7 @@ To check on web enter the details of service address and hosts name which you ge
 212.2.244.93 opstree.com
 ```
 <p align="center">
-<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/18.PNG">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/20.png">
 </p>
 
 After performing the lab, remove all your deployments and services for the application and database.
