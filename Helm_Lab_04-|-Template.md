@@ -158,7 +158,7 @@ spec:
           env:
              {{- range .Values.envvalues }}
              - name: {{ .name }}
-               value: {{ .value }}
+               value: {{ quote .value }}
              {{- end }}         
           livenessProbe:
             tcpSocket:
