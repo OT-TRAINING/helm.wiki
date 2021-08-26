@@ -79,7 +79,7 @@ $ helm template gowebapp
 ```
 Update your release with the updated helm chart
 ```bash
-$ helm upgrade goweb-app gowebapp
+$ helm upgrade --install goweb-app gowebapp
 $helm get manifest goweb-app
 ``` 
 Validate the pod details by running _kubectl describe pod <pod name>_ command. 
