@@ -166,7 +166,7 @@ spec:
             protocol: TCP
           env:
           - name: DB_URL
-            value: mysql
+            value: goweb-app-mysql
           - name: DB_PORT
             value: "3306"
           - name: DB_USER
