@@ -116,25 +116,24 @@ spec:
 * gowebapp/templates/ingress.yaml
 
 ```yaml
-apiVersion: networking.k8s.io/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: goweb-app
-  annotations:
-    kubernetes.io/ingress.class: "nginx"
   labels:
     app.kubernetes.io/name: app
-    app.kubernetes.io/instance: goweb-app
-    app.kubernetes.io/version: "1.16.0"
+  name: goweb-app
 spec:
   rules:
-    - host: "<your_team_name>.com"
+    - host: opstree.com
       http:
         paths:
           - path: /
+            pathType: ImplementationSpecific
             backend:
-              serviceName: goweb-app
-              servicePort: 8080
+              service:
+                name: goweb-app
+                port:
+                  number: 8080
 ```
 Please ensure that you replace **your_team_name**
 Once the files are replaced, remove the extra files
