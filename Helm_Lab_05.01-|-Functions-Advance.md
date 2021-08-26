@@ -353,9 +353,6 @@ Validate your manifests by running below commands,
 
 ```bash
 $ helm template gowebapp
-$ helm upgrade goweb-app gowebapp --set containers.readinessProbe=null
+$ helm upgrade goweb-app gowebapp
 $ helm get manifest goweb-app
-$ helm upgrade goweb-app gowebapp --set containers.livenessProbe=null
-$ helm get manifest goweb-app
-
 ```
