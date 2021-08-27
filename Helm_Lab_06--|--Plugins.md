@@ -94,14 +94,14 @@ Helm version mode: v3
 To create a new repository, use init:
 
 ```bash
-$ helm s3 init s3://helmbucket-97/charts
+$ helm s3 init s3://helm-plugin-lab/charts
 ```
 
 This command generates an empty index.yaml and uploads it to the S3 bucket under /charts .
 
 To work with this repo by it's name, first you need to add it using native helm command:
 ```bash
-$ helm repo add <team_repo_name> s3://helmbucket-97/charts
+$ helm repo add <team_repo_name> s3://helm-plugin-lab/charts
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/19.PNG">
@@ -113,7 +113,7 @@ List repo added:-
 $ helm repo list
 
 NAME            URL
-ethanhunt       s3://helmbucket97/charts/
+ethanhunt       s3://helm-plugin-lab/charts/
 ```
 Check any chart is present in the repo intialized:-
 
@@ -131,7 +131,7 @@ Successfully packaged chart and saved it to: /home/gowebapp-0.1.0.tgz
 ## Push
 Now you can push your own chart to this repo:
 ```bash
-$ helm s3 push /home/gowebapp-0.1.0.tgz <team_repo_name>
+$ helm s3 push gowebapp-0.1.0.tgz <team_repo_name>
 ```
 On push, both remote and local repo indexes are automatically updated (that means you don't need to run ```helm repo update```).
 
