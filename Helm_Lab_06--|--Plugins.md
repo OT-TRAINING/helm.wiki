@@ -39,7 +39,7 @@ $ aws --version
 ```
 [AWS CLI Installation Reference Link](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2-mac.html)
 
-After this here we are providing you all with a bucket named ```helmbucket69``` So that you don't have to create bucket for yourself.
+After this here we are providing you all with a bucket named ```helm-plugin-lab``` So that you don't have to create bucket for yourself.
 
 We need to configure AWS CLi to communicate with AWS account to perform our lab and play with ```helm-s3``` plugin
 
