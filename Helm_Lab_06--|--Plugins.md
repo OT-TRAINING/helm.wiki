@@ -47,7 +47,7 @@ We need to configure AWS CLi to communicate with AWS account to perform our lab 
 $ aws configure
 AWS Access Key ID: XXXXXXXXXXXXXX
 AWS Secret Access Key: XXXXXXXXXXXXXX
-Default region name: ap-south-1
+Default region name: us-east-2
 Default output format: json
 ```
 **Note: Ask your instructor to provide AWS access key**
