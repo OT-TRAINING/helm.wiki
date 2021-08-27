@@ -58,7 +58,7 @@ Default output format: json
 The installation itself is simple as:
 
 ```bash
-$ helm plugin install https://github.com/hypnoglow/helm-s3.git <--version 0.10.0> # If required version flag can be used
+$ helm plugin install https://github.com/hypnoglow/helm-s3.git --version 0.10.0 # If required version flag can be used
 
 $ helm plugin list
 NAME    VERSION DESCRIPTION
