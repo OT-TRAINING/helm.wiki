@@ -122,8 +122,7 @@ $ helm show chart ot-helm/mysql
 
 If you need to make a change with the values, or make another adjustment
 
-```
-bash
+```bash
 $ helm upgrade mysql-release --set mysqlRootPassword=ethanhunt,mysqlDatabase=huntdb ot-helm/mysql
 ```
 Can verify your kube pods,
