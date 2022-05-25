@@ -166,11 +166,11 @@ $ kubectl get ingress
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/7.PNG">
 </p>
 
-To check on web enter the details in ```/etc/hosts file``` depicting hostname and IP Address:-
+To check on web enter the details of service address and hosts name which you get from ingress in /etc/hosts file depicting hostname and IP Address:-
 
-```bash
-212.2.244.93 ethanhunt.com
-```
+$ dig aaaebfc41f1ad4fd28ec87445264520a-792055304.ap-south-1.elb.amazonaws.com
+35.154.226.129 <team-name>.com
+13.126.9.35 <team-name>.com 
 
 **But you might not see the Web UI here as it depends on the database which is not letting UI come Up. This issue will be resolved in the coming Lab.**
 
