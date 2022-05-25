@@ -49,10 +49,6 @@ $ tar -xvzf helm-v3.0.0-darwin-amd64.tar
 mv darwin-amd64/helm /opt/homebrew/bin/
 ```
 
-* Find the helm binary in the unpacked directory, and move it to its desired destination
-```bash
-$ mv linux-amd64/helm /usr/local/bin/helm
-```
 * Test to ensure the version you installed is up-to-date
 ```bash
 $ helm version
