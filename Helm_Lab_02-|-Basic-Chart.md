@@ -123,12 +123,13 @@ metadata:
     app.kubernetes.io/name: app
   name: goweb-app
 spec:
+  ingreeClassName: Nginx
   rules:
     - host: opstree.com
       http:
         paths:
           - path: /
-            pathType: ImplementationSpecific
+            pathType: Prefix
             backend:
               service:
                 name: goweb-app
