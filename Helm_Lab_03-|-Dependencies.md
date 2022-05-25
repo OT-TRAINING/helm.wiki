@@ -116,19 +116,6 @@ nodeSelector: {}
 tolerations: []
 
 affinity: {}
-mysql:
-  mysqlDatabase: employeedb
-  mysqlRootPassword: test
-  persistence:
-    enabled: false
-
-redis:
-  usePassword: false
-  cluster:
-    enabled: false
-  master:
-    persistence:
-      enabled: false
 ```
 Please note at the end of the values.yaml file we have added values that would be used by dependent helm charts
 ### Updating Deployment file
