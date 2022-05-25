@@ -286,12 +286,13 @@ metadata:
     app.kubernetes.io/name: app
   name: goweb-app
 spec:
+  ingressClassName: nginx
   rules:
-    - host: opstree.com
+    - host: <team-name>.com
       http:
         paths:
           - path: /
-            pathType: ImplementationSpecific
+            pathType: Prefix
             backend:
               service:
                 name: goweb-app
@@ -303,15 +304,16 @@ spec:
 ```bash
 $ kubectl apply -f ingress.yaml
 $ kubectl get ingress
-NAME        CLASS    HOSTS         ADDRESS        PORTS   AGE
-goweb-app   <none>   opstree.com   212.2.244.93   80      30m
-
+NAME        CLASS   HOSTS      ADDRESS                                                                   PORTS   AGE
+goweb-app   nginx   test.com   aaaebfc41f1ad4fd28ec87445264520a-792055304.ap-south-1.elb.amazonaws.com   80      29m
 ```
 
 To check on web enter the details of service address and hosts name which you get from ingress in /etc/hosts file depicting hostname and IP Address:-
 
 ```bash
-212.2.244.93 opstree.com
+$ dig aaaebfc41f1ad4fd28ec87445264520a-792055304.ap-south-1.elb.amazonaws.com
+35.154.226.129 <team-name>.com
+13.126.9.35 <team-name>.com 
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/20.png">
