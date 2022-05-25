@@ -34,11 +34,19 @@ Helm CLI can be installed either from source, or from pre-built binary releases.
 * Download the release with the command
 ```bash
 $ wget https://get.helm.sh/helm-v3.0.0-linux-amd64.tar.gz
-```
-
-* Unpack it  
-```bash
 $ tar -xvzf helm-v3.0.0-linux-amd64.tar.gz
+
+#Find the helm binary in the unpacked directory, and move it to its desired destination
+$ mv linux-amd64/helm /usr/local/bin/helm
+```
+* For Mac : 
+```bash
+$ wget https://get.helm.sh/helm-v3.0.0-darwin-amd64.tar.gz
+# Unpack it  
+$ tar -xvzf helm-v3.0.0-darwin-amd64.tar
+
+# Move it
+mv darwin-amd64/helm /opt/homebrew/bin/
 ```
 
 * Find the helm binary in the unpacked directory, and move it to its desired destination
