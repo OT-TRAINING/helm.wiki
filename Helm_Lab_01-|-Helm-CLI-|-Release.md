@@ -118,13 +118,6 @@ $ helm show chart ot-helm/mysql
 <img src="https://github.com/OT-TRAINING/helm/blob/main/images/showchart.png">
 </p>
 
-## Upgrading the chart
-
-If you need to make a change with the values, or make another adjustment
-
-```bash
-$ helm upgrade mysql-release --set mysqlRootPassword=ethanhunt,mysqlDatabase=huntdb ot-helm/mysql
-```
 Can verify your kube pods,
 ```bash
 $ kubectl get pods
