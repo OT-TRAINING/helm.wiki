@@ -123,7 +123,7 @@ metadata:
     app.kubernetes.io/name: app
   name: goweb-app
 spec:
-  ingreeClassName: Nginx
+  ingreeClassName: nginx
   rules:
     - host: opstree.com
       http:
