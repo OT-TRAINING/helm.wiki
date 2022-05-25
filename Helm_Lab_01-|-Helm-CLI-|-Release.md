@@ -112,7 +112,7 @@ $ helm show values ot-helm/mysql
 </p>
 
 ```bash
-$ helm show chart repo ot-helm/mysql
+$ helm show chart ot-helm/mysql
 ```
 <p>
 <img src="https://github.com/OT-TRAINING/helm/blob/main/images/showchart.png">
