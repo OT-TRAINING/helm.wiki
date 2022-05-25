@@ -125,7 +125,7 @@ metadata:
 spec:
   ingreeClassName: nginx
   rules:
-    - host: opstree.com
+    - host: <team-name>.com
       http:
         paths:
           - path: /
