@@ -195,4 +195,4 @@ $ kubectl get ingress
 </p>
 
 ### Bonus Lab
-**Try Resolving with latest version of the dependencies i.e, v-0.1.1 of both redis and mysql**
+** Try Resolving with latest version of the dependencies i.e, v-0.10.1 of  redis**
