@@ -153,6 +153,7 @@ We can deploy the locally created helm chart by:-
 
 ```bash
 $ helm install goweb-app gowebapp
+$ helm get manifest goweb-app
 ```
 
 Verify the deployment by:-
