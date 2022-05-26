@@ -95,7 +95,6 @@ $ helm get manifest goweb-app
 ## 02
 In this section we will add Probes capability and Environment variables injection in our chart, to give an option to modify detail such as
 * tcpSocker Port
-* Environment Variables key-value pairs
 
 Update gowebapp/values.yaml with below content
 ```yaml
