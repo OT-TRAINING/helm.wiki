@@ -123,4 +123,4 @@ $ kubectl get ingress
 </p>
 
 ### Bonus Lab
-** Try Resolving with latest version of the dependencies i.e, v-0.10.1 of  redis**
+** Try exploring the conditions or tags for your dependencies **
