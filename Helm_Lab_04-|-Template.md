@@ -86,7 +86,7 @@ Validate the pod details by running _kubectl describe pod <pod name>_ command.
 
 Update your release with a new name to your container
 ```bash
-$ helm upgrade goweb-app gowebapp --set containers.name=sandy
+$ helm upgrade goweb-app gowebapp --set containers.name=deepak
 $ kubectl describe pod <pod_name> # Validate the pod details 
 $ helm get manifest goweb-app
 ``` 
