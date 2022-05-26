@@ -111,19 +111,6 @@ containers:
   readinessProbe:
     tcpSocket:
       port: 8080
-envvalues:
- - name: DB_URL
-   value: mysql
- - name: DB_PORT
-   value: "3306"
- - name: DB_USER
-   value: "root"
- - name: DB_PASSWORD
-   value: test
- - name: REDIS_HOST
-   value: "redis"
- - name: REDIS_PORT
-   value: "6379"
 ```
 Update gowebapp/templates/deployment.yaml with below content
 ```yaml
@@ -156,10 +143,18 @@ spec:
             containerPort: 8080
             protocol: TCP
           env:
-             {{- range .Values.envvalues }}
-             - name: {{ .name }}
-               value: {{ quote .value }}
-             {{- end }}         
+          - name: DB_URL
+            value: mysql
+          - name: DB_PORT
+            value: "3306"
+          - name: DB_USER
+            value: "root"
+          - name: DB_PASSWORD
+            value: test
+          - name: REDIS_HOST
+            value: "redis"
+          - name: REDIS_PORT
+            value: "6379"      
           livenessProbe:
             tcpSocket:
               port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
